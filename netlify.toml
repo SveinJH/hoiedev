@@ -5,6 +5,20 @@
 [build.environment]
   NODE_VERSION = "18"
 
+# qr.hoie.dev: the /t/ rule is used by printed QR labels and must NEVER be removed.
+# Keep these two rules first (Netlify uses the first match), and keep them 302.
+[[redirects]]
+  from = "https://qr.hoie.dev/t/*"
+  to = "https://ka2.no/b/:splat"
+  status = 302
+  force = true
+
+[[redirects]]
+  from = "https://qr.hoie.dev/*"
+  to = "https://hoie.dev/"
+  status = 302
+  force = true
+
 # Next.js redirects
 [[redirects]]
   from = "/*"
